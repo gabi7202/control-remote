@@ -4,8 +4,24 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://controlremototv.example.com',
-  integrations: [react(), sitemap()],
+  site: 'https://tvremotecontrol.vercel.app',
+  integrations: [
+    react(),
+    sitemap({
+      serialize(item) {
+        if (item.url === 'https://tvremotecontrol.vercel.app/' || item.url === 'https://tvremotecontrol.vercel.app/es/') {
+          item.changefreq = 'weekly';
+          item.lastmod = '2026-07-16';
+          item.priority = 1.0;
+        } else {
+          item.changefreq = 'weekly';
+          item.lastmod = '2026-07-16';
+          item.priority = 0.8;
+        }
+        return item;
+      }
+    })
+  ],
   vite: {
     plugins: [tailwindcss()],
     server: {
