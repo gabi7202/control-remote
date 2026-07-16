@@ -1,0 +1,50 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.tsx';
+import Brands from '../../components/Brands.tsx';
+import Steps from '../../components/Steps.tsx';
+import Features from '../../components/Features.tsx';
+import Products from '../../components/Products.tsx';
+import Reviews from '../../components/Reviews.tsx';
+import FAQ from '../../components/FAQ.tsx';
+import CTABanner from '../../components/CTABanner.tsx';
+import SEOCluster from '../../components/SEOCluster.tsx';
+import SEOArticle from '../../components/SEOArticle.tsx';
+import { ui } from '../../i18n/ui';
+
+const lang = 'es';
+const t = (key: keyof typeof ui['es']) => ui[lang][key];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TV Remote Control Universal",
+  "operatingSystem": "Android, iOS",
+  "applicationCategory": "UtilitiesApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "1250"
+  },
+  "description": t('seo.description')
+};
+---
+
+<Layout title={t('seo.title')} description={t('seo.description')} lang={lang}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Hero lang={lang} />
+  <Brands client:visible lang={lang} />
+  <Features client:visible lang={lang} />
+  <Steps lang={lang} />
+  <Products lang={lang} />
+  <Reviews lang={lang} />
+  <FAQ lang={lang} />
+  <CTABanner lang={lang} />
+  <SEOCluster lang={lang} />
+  <SEOArticle client:visible lang={lang} />
+</Layout>

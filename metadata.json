@@ -1,0 +1,6 @@
+{
+  "name": "TV Remote Control Universal",
+  "description": "El Mejor Control Remoto Universal para TV y Guías de Configuración",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

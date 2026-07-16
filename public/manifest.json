@@ -1,0 +1,16 @@
+{
+  "name": "TV Remote Control Universal",
+  "short_name": "TV Remote",
+  "description": "Your ultimate remote control for smart TVs and universal remote controller guides. Setup guides, universal codes, and the best products all in one place.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00539c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
