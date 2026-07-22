@@ -13,9 +13,9 @@ export default function CTABanner({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           </p>
         </div>
         <div className="relative z-10">
-          <button className="bg-secondary-fixed text-on-secondary-fixed px-10 py-5 rounded-xl font-headline-md text-headline-md font-bold hover:bg-secondary-fixed-dim transition-all shadow-2xl">
+          <a href={lang === 'es' ? '/es/blog/' : '/blog/'} className="inline-block bg-secondary-fixed text-on-secondary-fixed px-10 py-5 rounded-xl font-headline-md text-headline-md font-bold hover:bg-secondary-fixed-dim transition-all shadow-2xl">
             {t('cta.btn')}
-          </button>
+          </a>
         </div>
         {/* Background decorative shapes */}
         <div className="absolute -top-10 -right-10 w-64 h-64 bg-secondary-fixed opacity-10 rounded-full blur-3xl"></div>

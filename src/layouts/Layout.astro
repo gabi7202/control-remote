@@ -21,11 +21,14 @@ const {
   lang = "es",
   breadcrumbs = []
 } = Astro.props;
+
+const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -62,18 +65,46 @@ const {
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
       <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     </noscript>
-      <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5EBJX843CX" is:inline></script>
+    <!-- Google tag (gtag.js) deferred loading -->
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      window.addEventListener('DOMContentLoaded', () => {
+        const loadGtag = () => {
+          if (window.gtagLoaded) return;
+          window.gtagLoaded = true;
+          
+          const script = document.createElement('script');
+          script.src = "https://www.googletagmanager.com/gtag/js?id=G-5EBJX843CX";
+          script.async = true;
+          document.head.appendChild(script);
 
-      gtag('config', 'G-5EBJX843CX');
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', 'G-5EBJX843CX');
+        };
+
+        // Delay loading GTM or run on user interaction
+        const timer = setTimeout(loadGtag, 3500);
+        const triggerEvents = ['click', 'mousedown', 'mousemove', 'touchstart', 'scroll', 'keydown'];
+        triggerEvents.forEach(event => {
+          window.addEventListener(event, loadGtag, { once: true, passive: true });
+        });
+      });
+    </script>
+    <!-- Prevent unwanted hash on load -->
+    <script is:inline>
+      if (window.location.hash) {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState('', document.title, window.location.pathname + window.location.search);
+        } else {
+          window.location.hash = '';
+        }
+      }
     </script>
   </head>
   <body class="bg-background text-on-background selection:bg-secondary-container selection:text-on-secondary-container font-body-md text-body-md min-h-screen flex flex-col">
-    <Navbar lang={lang} />
+    <Navbar client:load lang={lang} currentPath={currentPath} />
     <Breadcrumbs items={breadcrumbs} lang={lang} />
     <main class="flex-grow">
       <slot />

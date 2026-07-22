@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogIndex from '../../components/BlogIndex.tsx';
+import { ui } from '../../i18n/ui';
+
+const lang = 'en';
+const t = (key: keyof typeof ui['en']) => ui[lang][key];
+
+const breadcrumbs = [
+  { name: t('breadcrumbs.home'), url: '/' },
+  { name: t('nav.blog'), url: '/blog/' }
+];
+---
+
+<Layout title={t('blog.title')} description={t('blog.description')} lang={lang} breadcrumbs={breadcrumbs}>
+  <BlogIndex client:load lang={lang} />
+</Layout>

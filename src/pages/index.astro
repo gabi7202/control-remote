@@ -4,11 +4,9 @@ import Hero from '../components/Hero.tsx';
 import Brands from '../components/Brands.tsx';
 import Steps from '../components/Steps.tsx';
 import Features from '../components/Features.tsx';
-import Products from '../components/Products.tsx';
 import Reviews from '../components/Reviews.tsx';
 import FAQ from '../components/FAQ.tsx';
 import CTABanner from '../components/CTABanner.tsx';
-import SEOCluster from '../components/SEOCluster.tsx';
 import SEOArticle from '../components/SEOArticle.tsx';
 import { ui } from '../i18n/ui';
 
@@ -41,10 +39,8 @@ const schema = {
   <Brands client:visible lang={lang} />
   <Features client:visible lang={lang} />
   <Steps lang={lang} />
-  <Products lang={lang} />
   <Reviews lang={lang} />
   <FAQ lang={lang} />
   <CTABanner lang={lang} />
-  <SEOCluster lang={lang} />
   <SEOArticle client:visible lang={lang} />
 </Layout>

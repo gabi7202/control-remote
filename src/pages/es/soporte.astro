@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { ui } from '../../i18n/ui';
+const lang = 'es';
+---
+<Layout title="Soporte Técnico - TV Remote Control Universal" description="Obtén soporte técnico para TV Remote Control Universal." lang={lang}>
+  <section class="py-20 px-margin-mobile md:px-margin-desktop bg-surface-container-low min-h-screen">
+    <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-outline-variant/30">
+      <h1 class="font-display-sm text-display-sm text-on-background mb-4">Soporte Técnico</h1>
+      <p class="font-body-lg text-on-surface-variant mb-8">Estamos aquí para ayudarte. Si experimentas problemas con la aplicación, no puedes encontrar un código para tu televisor o tienes alguna otra pregunta técnica, contáctanos.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="font-headline-md text-on-background mb-4">Formulario de Contacto</h2>
+
+      <div id="successMessage" class="hidden mb-6 p-4 bg-green-100 text-green-800 rounded-lg border border-green-200">
+        ¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.
+      </div>
+          <form class="flex flex-col gap-4" action="https://api.web3forms.com/submit" method="POST" id="supportForm">
+
+            <input type="hidden" name="access_key" value="63155ffd-a954-422a-a616-51e1310a52ab" />
+            <input type="hidden" name="subject" value="Nuevo mensaje de soporte - TV Remote Control" />
+            <div>
+              <label for="name" class="block font-label-md text-on-surface mb-2">Nombre</label>
+              <input type="text" id="name" name="name" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-secondary text-on-surface" required />
+            </div>
+            <div>
+              <label for="email" class="block font-label-md text-on-surface mb-2">Correo Electrónico</label>
+              <input type="email" id="email" name="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-secondary text-on-surface" required />
+            </div>
+            <div>
+              <label for="issue" class="block font-label-md text-on-surface mb-2">Tipo de Problema</label>
+              <select id="issue" name="issue" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-secondary text-on-surface">
+                <option value="connection">Problema de Conexión</option>
+                <option value="code">Falta Código de TV</option>
+                <option value="bug">Error en la Aplicación</option>
+                <option value="other">Otro</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="block font-label-md text-on-surface mb-2">Mensaje</label>
+              <textarea id="message" name="message" rows="5" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-secondary text-on-surface" required></textarea>
+            </div>
+            <button type="submit" class="bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-lg font-bold hover:bg-secondary/90 transition-colors mt-2">Enviar Mensaje</button>
+          </form>
+        </div>
+        
+        <div>
+          <h2 class="font-headline-md text-on-background mb-4">Problemas Comunes</h2>
+          <div class="flex flex-col gap-6">
+            <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30">
+              <h3 class="font-title-md text-on-background mb-2 font-bold flex items-center gap-2"><span class="material-symbols-outlined text-secondary">wifi_off</span> No puedo conectar por WiFi</h3>
+              <p class="text-on-surface-variant text-sm">Asegúrate de que tu teléfono y tu Smart TV estén conectados a la misma red WiFi. Algunos routers tienen redes separadas de 2.4GHz y 5GHz.</p>
+            </div>
+            <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30">
+              <h3 class="font-title-md text-on-background mb-2 font-bold flex items-center gap-2"><span class="material-symbols-outlined text-secondary">settings_remote</span> El Infrarrojo (IR) no funciona</h3>
+              <p class="text-on-surface-variant text-sm">Para usar Infrarrojos, tu teléfono debe tener un sensor IR incorporado. Si no lo tiene, solo puedes controlar Smart TVs mediante WiFi.</p>
+            </div>
+            <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30">
+              <h3 class="font-title-md text-on-background mb-2 font-bold flex items-center gap-2"><span class="material-symbols-outlined text-secondary">help</span> La marca de mi TV no aparece</h3>
+              <p class="text-on-surface-variant text-sm">Intenta usar la función "Búsqueda Automática" o selecciona un perfil genérico. Envíanos un mensaje con tu modelo y lo agregaremos a la base de datos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const form = document.getElementById('supportForm');
+    const successMessage = document.getElementById('successMessage');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      submitButton.disabled = true;
+      submitButton.innerText = 'Enviando...';
+
+      const formData = new FormData(form);
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: json
+      })
+      .then(async (response) => {
+        let json = await response.json();
+        if (response.status == 200) {
+          successMessage.classList.remove('hidden');
+          successMessage.innerText = '¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.';
+          form.reset();
+        } else {
+          console.log(response);
+          alert(json.message || 'Error al enviar. Verifica tu Access Key de Web3Forms.');
+        }
+      })
+      .catch(error => {
+        console.log(error);
+        alert('Error al enviar. Verifica tu Access Key de Web3Forms.');
+      })
+      .finally(() => {
+        submitButton.disabled = false;
+        submitButton.innerText = 'Enviar Mensaje';
+      });
+    });
+  </script>
+
+</Layout>

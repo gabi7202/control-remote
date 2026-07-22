@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogPost from '../../components/BlogPost.tsx';
+import { ui } from '../../i18n/ui';
+import { posts } from '../../data/blog-posts';
+
+export async function getStaticPaths() {
+  return posts.en.map((post) => {
+    return {
+      params: { slug: post.slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const lang = 'en';
+const t = (key: keyof typeof ui['en']) => ui[lang][key];
+
+const breadcrumbs = [
+  { name: t('breadcrumbs.home'), url: '/' },
+  { name: t('nav.blog'), url: '/blog/' },
+  { name: post.title, url: `/blog/${post.slug}/` }
+];
+---
+
+<Layout title={post.title} description={post.description} image={post.image} lang={lang} breadcrumbs={breadcrumbs}>
+  <BlogPost 
+    client:load 
+    lang={lang} 
+    title={post.title} 
+    date={post.date} 
+    image={post.image} 
+    content={post.content} 
+  />
+</Layout>

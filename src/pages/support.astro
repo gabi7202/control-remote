@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ui } from '../i18n/ui';
+const lang = 'en';
+---
+<Layout title="Technical Support - TV Remote Control Universal" description="Get technical support for TV Remote Control Universal." lang={lang}>
+  <section class="py-20 px-margin-mobile md:px-margin-desktop bg-surface-container-low min-h-screen">
+    <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-outline-variant/30">
+      <h1 class="font-display-sm text-display-sm text-on-background mb-4">Technical Support</h1>
+      <p class="font-body-lg text-on-surface-variant mb-8">We are here to help you. If you are experiencing issues with the app, cannot find a code for your TV, or have any other technical questions, please contact our support team.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="font-headline-md text-on-background mb-4">Contact Form</h2>
+
+      <div id="successMessage" class="hidden mb-6 p-4 bg-green-100 text-green-800 rounded-lg border border-green-200">
+        Message sent successfully! We will get back to you soon.
+      </div>
+          <form class="flex flex-col gap-4" action="https://api.web3forms.com/submit" method="POST" id="supportForm">
+
+            <input type="hidden" name="access_key" value="63155ffd-a954-422a-a616-51e1310a52ab" />
+            <input type="hidden" name="subject" value="Nuevo mensaje de soporte - TV Remote Control" />
+            <div>
+              <label for="name" class="block font-label-md text-on-surface mb-2">Name</label>
+              <input type="text" id="name" name="name" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-secondary text-on-surface" required />
+            </div>
+            <div>
+              <label for="email" class="block font-label-md text-on-surface mb-2">Email</label>
+              <input type="email" id="email" name="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-secondary text-on-surface" required />
+            </div>
+            <div>
+              <label for="issue" class="block font-label-md text-on-surface mb-2">Issue Type</label>
+              <select id="issue" name="issue" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-secondary text-on-surface">
+                <option value="connection">Connection Issue</option>
+                <option value="code">Missing TV Code</option>
+                <option value="bug">App Bug / Crash</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="block font-label-md text-on-surface mb-2">Message</label>
+              <textarea id="message" name="message" rows="5" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-secondary text-on-surface" required></textarea>
+            </div>
+            <button type="submit" class="bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-lg font-bold hover:bg-secondary/90 transition-colors mt-2">Send Message</button>
+          </form>
+        </div>
+        
+        <div>
+          <h2 class="font-headline-md text-on-background mb-4">Common Issues</h2>
+          <div class="flex flex-col gap-6">
+            <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30">
+              <h3 class="font-title-md text-on-background mb-2 font-bold flex items-center gap-2"><span class="material-symbols-outlined text-secondary">wifi_off</span> Cannot connect via WiFi</h3>
+              <p class="text-on-surface-variant text-sm">Ensure your phone and your Smart TV are connected to the exact same WiFi network. Some routers have separate 2.4GHz and 5GHz networks.</p>
+            </div>
+            <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30">
+              <h3 class="font-title-md text-on-background mb-2 font-bold flex items-center gap-2"><span class="material-symbols-outlined text-secondary">settings_remote</span> Infrared (IR) not working</h3>
+              <p class="text-on-surface-variant text-sm">To use Infrared, your phone must have a built-in IR blaster. If it doesn't, you can only control Smart TVs via WiFi.</p>
+            </div>
+            <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30">
+              <h3 class="font-title-md text-on-background mb-2 font-bold flex items-center gap-2"><span class="material-symbols-outlined text-secondary">help</span> My TV brand is not listed</h3>
+              <p class="text-on-surface-variant text-sm">Try using the "Auto Search" feature or select a generic TV profile. Send us a message with your TV model and we will add it to the database.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const form = document.getElementById('supportForm');
+    const successMessage = document.getElementById('successMessage');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      submitButton.disabled = true;
+      submitButton.innerText = 'Sending...';
+
+      const formData = new FormData(form);
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: json
+      })
+      .then(async (response) => {
+        let json = await response.json();
+        if (response.status == 200) {
+          successMessage.classList.remove('hidden');
+          successMessage.innerText = 'Message sent successfully! We will get back to you soon.';
+          form.reset();
+        } else {
+          console.log(response);
+          alert(json.message || 'Error sending. Check your Web3Forms Access Key.');
+        }
+      })
+      .catch(error => {
+        console.log(error);
+        alert('Error sending. Check your Web3Forms Access Key.');
+      })
+      .finally(() => {
+        submitButton.disabled = false;
+        submitButton.innerText = 'Send Message';
+      });
+    });
+  </script>
+
+</Layout>

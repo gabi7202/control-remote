@@ -5,6 +5,13 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://tvremotecontrol.vercel.app',
+  trailingSlash: 'ignore',
+  build: { format: 'directory' },
+  redirects: {
+    '/es/blog/resetear-control-samsung/': '/es/blog/',
+    '/blog/codigos-universales-samsung/': '/blog/',
+    '/blog/control-voz-samsung/': '/blog/'
+  },
   integrations: [
     react(),
     sitemap({

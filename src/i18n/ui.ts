@@ -11,6 +11,7 @@ export const ui = {
     'nav.guides': 'Guías',
     'nav.products': 'Productos',
     'nav.faq': 'FAQ',
+    'nav.blog': 'Blog',
     'nav.findRemote': 'Buscar control',
     
     'hero.badge': 'Soluciones Profesionales de Conectividad',
@@ -93,9 +94,9 @@ export const ui = {
     
     'breadcrumbs.home': 'Inicio',
 
-    'cta.title': '¿Listo para recuperar el control?',
-    'cta.subtitle': 'Únete a miles de usuarios que ya configuraron su televisor con nuestras guías expertas.',
-    'cta.btn': 'Encontrar mi Control Ahora',
+    'cta.title': 'Descubre Nuestro Blog',
+    'cta.subtitle': 'Encuentra las mejores noticias, guías y consejos sobre controles remotos universales.',
+    'cta.btn': 'Visitar el Blog',
     
     'footer.desc': 'Expertos en conectividad y gestión remota. Ayudamos a miles de usuarios a encontrar la solución perfecta para su entretenimiento en el hogar.',
     'footer.resources': 'Recursos',
@@ -109,11 +110,15 @@ export const ui = {
     'footer.support': 'Soporte Técnico',
     'footer.privacy': 'Privacidad',
     'footer.terms': 'Términos de Uso',
+    'footer.cookies': 'Política de Cookies',
     'footer.copy': '© 2026 TV Remote Control Universal. Expertos en conectividad y gestión remota. Todos los derechos reservados.',
     'cookie.message': 'Utilizamos cookies y tecnologías similares para mejorar su experiencia, analizar el tráfico y mostrar anuncios personalizados. Al continuar navegando, acepta nuestra',
     'cookie.accept': 'Aceptar',
     'cookie.privacy': 'Política de Privacidad',
     
+    'blog.title': 'Blog - TV Remote Control Universal',
+    'blog.description': 'Noticias, guías y consejos sobre controles remotos universales.',
+    'blog.readMore': 'Leer más',
     'seo.title': 'TV Remote Control Universal | El Mejor Control para tu TV',
     'seo.description': 'Descarga TV Remote Control Universal, la aplicación definitiva para controlar tu Smart TV. Encuentra guías de configuración, códigos universales y soluciones profesionales.',
   },
@@ -204,9 +209,9 @@ export const ui = {
     
     'breadcrumbs.home': 'Home',
 
-    'cta.title': 'Ready to regain control?',
-    'cta.subtitle': 'Join thousands of users who have already set up their TV with our expert guides.',
-    'cta.btn': 'Find my Remote Now',
+    'cta.title': 'Discover Our Blog',
+    'cta.subtitle': 'Find the latest news, guides, and tips about universal remote controls.',
+    'cta.btn': 'Visit the Blog',
     
     'footer.desc': 'Experts in connectivity and remote management. We help thousands of users find the perfect solution for their home entertainment.',
     'footer.resources': 'Resources',
@@ -220,11 +225,15 @@ export const ui = {
     'footer.support': 'Technical Support',
     'footer.privacy': 'Privacy Policy',
     'footer.terms': 'Terms of Use',
+    'footer.cookies': 'Cookie Policy',
     'footer.copy': '© 2026 TV Remote Control Universal. Experts in connectivity and remote management. All rights reserved.',
     'cookie.message': 'We use cookies and similar technologies to enhance your experience, analyze traffic, and display personalized ads. By continuing to browse, you agree to our',
     'cookie.accept': 'Accept',
     'cookie.privacy': 'Privacy Policy',
     
+    'blog.title': 'Blog - TV Remote Control Universal',
+    'blog.description': 'News, guides and tips about universal remote controls.',
+    'blog.readMore': 'Read more',
     'seo.title': 'TV Remote Control Universal | The Best TV Remote',
     'seo.description': 'Download TV Remote Control Universal, the ultimate app to control your Smart TV. Find setup guides, universal codes, and professional connectivity solutions.',
   }

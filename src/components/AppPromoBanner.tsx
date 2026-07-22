@@ -1,21 +1,21 @@
 import { useTranslations } from '../i18n/utils';
 
-export default function AppPromoBanner({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+export default function AppPromoBanner({ lang = 'es', inline = false }: { lang?: 'es' | 'en', inline?: boolean }) {
   const t = useTranslations(lang);
   
   return (
-    <div className="bg-secondary text-on-secondary w-full sticky bottom-0 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
-      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-3 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div className={`bg-secondary text-on-secondary w-full ${inline ? 'rounded-2xl mb-8 relative overflow-hidden shadow-lg' : 'sticky bottom-0 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.1)]'}`}>
+      <div className={`mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 ${inline ? 'p-6 md:p-8' : 'max-w-container-max px-margin-mobile md:px-margin-desktop py-3'}`}>
         <div className="flex items-center gap-3">
-          <div className="bg-white rounded-lg p-1.5 shrink-0 hidden sm:block">
-            <span className="material-symbols-outlined text-secondary text-3xl block">settings_remote</span>
+          <div className={`bg-white rounded-lg shrink-0 hidden sm:block ${inline ? 'p-2' : 'p-1.5'}`}>
+            <span className={`material-symbols-outlined text-secondary block ${inline ? 'text-4xl' : 'text-3xl'}`}>settings_remote</span>
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-sm bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider text-[10px]">{t('app.promo.badge')}</span>
-              <h3 className="font-bold text-base md:text-lg">{t('app.name')}</h3>
+              <span className={`font-bold bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider text-[10px] ${inline ? 'md:text-xs' : 'text-sm'}`}>{t('app.promo.badge')}</span>
+              <h3 className={`font-bold ${inline ? 'text-lg md:text-xl' : 'text-base md:text-lg'}`}>{t('app.name')}</h3>
             </div>
-            <p className="text-sm opacity-90 hidden md:block">{t('app.promo.desc')}</p>
+            <p className={`opacity-90 hidden md:block ${inline ? 'text-base mt-1' : 'text-sm'}`}>{t('app.promo.desc')}</p>
           </div>
         </div>
         <a 

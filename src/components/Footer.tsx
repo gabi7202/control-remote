@@ -24,7 +24,7 @@ export default function Footer({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             <a className="w-10 h-10 rounded-full bg-surface-variant/10 flex items-center justify-center hover:bg-secondary-fixed transition-colors hover:text-on-secondary-fixed" href={lang === 'es' ? '/es/compartir/' : '/share/'}>
               <span className="material-symbols-outlined">share</span>
             </a>
-            <a className="w-10 h-10 rounded-full bg-surface-variant/10 flex items-center justify-center hover:bg-secondary-fixed transition-colors hover:text-on-secondary-fixed" href={lang === 'es' ? '/es/contacto/' : '/contact/'}>
+            <a className="w-10 h-10 rounded-full bg-surface-variant/10 flex items-center justify-center hover:bg-secondary-fixed transition-colors hover:text-on-secondary-fixed" href={lang === 'es' ? '/es/soporte/' : '/support/'}>
               <span className="material-symbols-outlined">mail</span>
             </a>
           </div>
@@ -48,6 +48,7 @@ export default function Footer({ lang = 'es' }: { lang?: 'es' | 'en' }) {
               <li><a className="text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-fixed-dim transition-colors" href={lang === 'es' ? '/es/soporte/' : '/support/'}>{t('footer.support')}</a></li>
               <li><a className="text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-fixed-dim transition-colors" href={lang === 'es' ? '/es/privacidad/' : '/privacy/'}>{t('footer.privacy')}</a></li>
               <li><a className="text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-fixed-dim transition-colors" href={lang === 'es' ? '/es/terminos/' : '/terms/'}>{t('footer.terms')}</a></li>
+              <li><a className="text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-fixed-dim transition-colors" href={lang === 'es' ? '/es/cookies/' : '/cookies/'}>{t('footer.cookies')}</a></li>
             </ul>
           </div>
         </div>

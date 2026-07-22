@@ -26,9 +26,6 @@ export default function Hero({ lang = 'es' }: { lang?: 'es' | 'en' }) {
               <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.981 1.981 0 01-.482-1.306V3.12c0-.515.174-.99.482-1.306zM14.773 11.02l4.896-2.825c1.472-.85 1.472-2.228 0-3.077l-4.896-2.825-9.336 9.337L14.773 11.02zM14.773 12.98L5.437 22.316l9.336-9.336zM15.753 12l4.896 2.825c1.472.85 1.472 2.228 0 3.077l-4.896 2.825-1.96-1.96L20.65 12z"/></svg>
               {t('app.promo.btn')}
             </a>
-            <button className="border-2 border-secondary text-secondary px-8 py-4 rounded-xl font-headline-md text-headline-md font-bold hover:bg-secondary-container transition-all">
-              {t('hero.btnSecondary')}
-            </button>
           </div>
         </div>
         <div className="w-full md:w-1/2 relative">
@@ -38,6 +35,8 @@ export default function Hero({ lang = 'es' }: { lang?: 'es' | 'en' }) {
               alt="A premium, high-resolution lifestyle photograph of a sleek, modern universal remote control resting on a polished marble coffee table."
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7A4HB81gZqdlqoTzX1oV2CJlFZahZnAG6zfC-5lt8WtcP3NrvDUAror6o6lMn6ryq73BpoPSDbkosBx3P0yH_p8nemvIx0H9UmKDsMTqj7Xp3yhohZMK5gFKgJ7blWVqLX1kxEXoUlCSk9PMfnuU3vx9eAyecPod_-UL9H8GxtUUxA4mmJ0QqPNxJEFKhtuK8lpUeMtlfWSfv7D8jWRiGBA33kii5NPibpdbiLvAmt2pTfOFWbVg"
               fetchPriority="high"
+              width="600"
+              height="400"
             />
           </div>
           {/* Decorative Elements */}
