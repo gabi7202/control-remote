@@ -1,5 +1,6 @@
 import rss from '@astrojs/rss';
 import { posts } from '../data/blog-posts';
+import { SITE_URL } from '../i18n/hreflang';
 
 const parseDate = (dateStr: string) => {
   const months: Record<string, string> = {
@@ -33,7 +34,7 @@ export async function GET(context: { site: URL }) {
   return rss({
     title: 'TV Remote Control App',
     description: 'Guides, setup instructions, and the best TV remote apps.',
-    site: context.site || 'https://tv-remote-app.com',
+    site: context.site || SITE_URL,
     items: [
       {
         title: 'TV Remote Control App - Home',

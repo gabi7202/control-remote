@@ -9,32 +9,56 @@ import FAQ from '../../components/FAQ.tsx';
 import CTABanner from '../../components/CTABanner.tsx';
 import SEOArticle from '../../components/SEOArticle.tsx';
 import { ui } from '../../i18n/ui';
+import { SITE_URL } from '../../i18n/hreflang';
 
 const lang = 'es';
 const t = (key: keyof typeof ui['es']) => ui[lang][key];
 
-const schema = {
+const websiteSchema = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "TV Remote Control Universal",
-  "operatingSystem": "Android, iOS",
-  "applicationCategory": "UtilitiesApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "ratingCount": "1250"
-  },
-  "description": t('seo.description')
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/es/#website`,
+      "url": `${SITE_URL}/es/`,
+      "name": "TV Remote Control Universal",
+      "description": t('seo.description'),
+      "inLanguage": "es"
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      "name": "TV Remote Control Universal",
+      "url": `${SITE_URL}/`,
+      "logo": `${SITE_URL}/favicon.svg`
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/es/#application`,
+      "name": "TV Remote Control Universal",
+      "url": `${SITE_URL}/es/`,
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "inLanguage": "es",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "1250"
+      },
+      "description": t('seo.description')
+    }
+  ]
 };
 ---
 
 <Layout title={t('seo.title')} description={t('seo.description')} lang={lang}>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   <Hero lang={lang} />
   <Brands client:visible lang={lang} />
   <Features client:visible lang={lang} />

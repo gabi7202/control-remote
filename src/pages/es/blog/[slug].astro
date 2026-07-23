@@ -3,6 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import BlogPost from '../../../components/BlogPost.tsx';
 import { ui } from '../../../i18n/ui';
 import { posts } from '../../../data/blog-posts';
+import { getAltUrls, SITE_URL } from '../../../i18n/hreflang';
 
 export async function getStaticPaths() {
   return posts.es.map((post) => {
@@ -22,9 +23,41 @@ const breadcrumbs = [
   { name: t('nav.blog'), url: '/es/blog/' },
   { name: post.title, url: `/es/blog/${post.slug}/` }
 ];
+
+const altUrls = getAltUrls(Astro.url.pathname);
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": altUrls.canonical
+  },
+  "headline": post.title,
+  "description": post.description,
+  "image": post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image.startsWith('/') ? post.image : '/' + post.image}`,
+  "author": {
+    "@type": "Organization",
+    "name": "TV Remote Control Universal",
+    "url": SITE_URL
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TV Remote Control Universal",
+    "url": SITE_URL,
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${SITE_URL}/favicon.svg`
+    }
+  },
+  "inLanguage": lang,
+  "datePublished": "2026-07-01",
+  "dateModified": "2026-07-23"
+};
 ---
 
-<Layout title={post.title} description={post.description} image={post.image} lang={lang} breadcrumbs={breadcrumbs}>
+<Layout title={post.title} description={post.description} image={post.image} lang={lang} breadcrumbs={breadcrumbs} type="article">
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <BlogPost 
     client:load 
     lang={lang} 

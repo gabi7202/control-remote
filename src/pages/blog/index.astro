@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import BlogIndex from '../../components/BlogIndex.tsx';
 import { ui } from '../../i18n/ui';
+import { posts } from '../../data/blog-posts';
+import { getAltUrls, SITE_URL } from '../../i18n/hreflang';
 
 const lang = 'en';
 const t = (key: keyof typeof ui['en']) => ui[lang][key];
@@ -10,8 +12,35 @@ const breadcrumbs = [
   { name: t('breadcrumbs.home'), url: '/' },
   { name: t('nav.blog'), url: '/blog/' }
 ];
+
+const altUrls = getAltUrls(Astro.url.pathname);
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": altUrls.canonical,
+  "url": altUrls.canonical,
+  "name": t('blog.title'),
+  "description": t('blog.description'),
+  "inLanguage": lang,
+  "publisher": {
+    "@type": "Organization",
+    "name": "TV Remote Control Universal",
+    "url": SITE_URL,
+    "logo": `${SITE_URL}/favicon.svg`
+  },
+  "blogPost": posts.en.map(post => ({
+    "@type": "BlogPosting",
+    "headline": post.title,
+    "description": post.description,
+    "url": `${SITE_URL}/blog/${post.slug}/`,
+    "datePublished": "2026-07-01",
+    "image": post.image
+  }))
+};
 ---
 
 <Layout title={t('blog.title')} description={t('blog.description')} lang={lang} breadcrumbs={breadcrumbs}>
+  <script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
   <BlogIndex client:load lang={lang} />
 </Layout>
