@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { useTranslations } from '../i18n/utils';
 
 const tocEs = [
@@ -28,7 +27,6 @@ const tocEn = [
   { id: 'faq-seo', title: 'Detailed FAQ' },
   { id: 'conclusion', title: 'Final Conclusion' },
 ];
-
 
 export default function SEOArticle({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const faqSchemaEs = {
@@ -93,30 +91,7 @@ export default function SEOArticle({ lang = 'es' }: { lang?: 'es' | 'en' }) {
     ]
   };
 
-  const [activeId, setActiveId] = useState<string>('');
   const toc = lang === 'es' ? tocEs : tocEn;
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-20% 0% -80% 0%' }
-    );
-
-    toc.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) {
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [toc]);
 
   const TocSidebar = () => (
     <aside className="hidden lg:block w-72 shrink-0">
@@ -129,16 +104,7 @@ export default function SEOArticle({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={`text-sm font-body-sm transition-colors duration-200 py-1.5 border-l-2 pl-3 ${
-                activeId === item.id 
-                  ? 'border-primary text-primary font-bold bg-primary/5 rounded-r' 
-                  : 'border-transparent text-on-surface-variant hover:text-on-background hover:border-outline-variant'
-              }`}
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
-                setActiveId(item.id);
-              }}
+              className="text-sm font-body-sm transition-colors duration-200 py-1.5 border-l-2 pl-3 border-transparent text-on-surface-variant hover:text-on-background hover:border-outline-variant"
             >
               {item.title}
             </a>

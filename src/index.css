@@ -69,7 +69,7 @@
   .text-label-md { font-size: 14px; line-height: 20px; letter-spacing: 0.01em; font-weight: 500; }
 
   .font-display, .font-headline-lg, .font-headline-md, .font-body-lg, .font-body-md, .font-label-md {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
   .material-symbols-outlined {

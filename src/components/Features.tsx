@@ -1,5 +1,4 @@
 import { useTranslations } from '../i18n/utils';
-import { motion } from 'motion/react';
 
 export default function Features({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const t = useTranslations(lang);
@@ -45,38 +44,24 @@ export default function Features({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   return (
     <section className="py-20 px-margin-mobile md:px-margin-desktop bg-white">
       <div className="max-w-container-max mx-auto">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <h2 className="font-headline-lg text-headline-lg text-on-background mb-4">
             {t('features.title')}
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
             {t('features.subtitle')}
           </p>
-        </motion.div>
+        </div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature, idx) => (
-            <motion.div 
+            <div 
               key={idx} 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-surface-container-lowest transition-colors border border-transparent hover:border-outline-variant/30"
+              className="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-surface-container-lowest transition-all duration-300 border border-transparent hover:border-outline-variant/30 hover:scale-[1.02]"
             >
               <div className="relative w-16 h-16 rounded-2xl bg-secondary-container text-secondary flex items-center justify-center mb-6 shadow-sm">
                 {feature.icon === 'mic' && (
-                  <motion.div
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
-                    transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                    className="absolute inset-0 rounded-2xl bg-secondary border-2 border-secondary"
-                  />
+                  <div className="absolute inset-0 rounded-2xl bg-secondary/30 animate-ping" />
                 )}
                 <span className="material-symbols-outlined text-[32px] relative z-10">{feature.icon}</span>
               </div>
@@ -86,7 +71,7 @@ export default function Features({ lang = 'es' }: { lang?: 'es' | 'en' }) {
               <p className="font-body-md text-body-md text-on-surface-variant">
                 {feature.desc}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

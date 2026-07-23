@@ -38,22 +38,8 @@ export default function FAQ({ lang = 'es' }: { lang?: 'es' | 'en' }) {
     }
   ];
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.a
-      }
-    }))
-  };
-
   return (
     <section id="faq" className="py-stack-lg px-margin-mobile md:px-margin-desktop bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="font-headline-lg text-headline-lg text-on-background">{t('faq.title')}</h2>

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useTranslations } from '../i18n/utils';
-import { motion } from 'motion/react';
 
 export default function Brands({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const t = useTranslations(lang);
@@ -48,19 +47,16 @@ export default function Brands({ lang = 'es' }: { lang?: 'es' | 'en' }) {
         
         {filteredBrands.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
-            {filteredBrands.map((brand, idx) => (
-              <motion.div 
+            {filteredBrands.map((brand) => (
+              <div 
                 key={brand.name} 
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className="bg-white p-6 rounded-xl flex flex-col items-center justify-center brand-card-hover transition-all border border-outline-variant/30 group hover:shadow-md"
+                className="bg-white p-6 rounded-xl flex flex-col items-center justify-center brand-card-hover transition-all duration-300 border border-outline-variant/30 group hover:shadow-md hover:scale-105"
               >
                 <span className="material-symbols-outlined text-4xl mb-3 text-on-surface-variant group-hover:text-secondary transition-colors">
                   {brand.icon}
                 </span>
                 <span className="font-bold text-on-background text-sm">{brand.name}</span>
-              </motion.div>
+              </div>
             ))}
           </div>
         ) : (

@@ -42,5 +42,5 @@ const blogSchema = {
 
 <Layout title={t('blog.title')} description={t('blog.description')} lang={lang} breadcrumbs={breadcrumbs}>
   <script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
-  <BlogIndex client:load lang={lang} />
+  <BlogIndex lang={lang} />
 </Layout>

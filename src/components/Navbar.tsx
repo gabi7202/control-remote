@@ -174,8 +174,8 @@ export default function Navbar({ lang = 'es', currentPath = '' }: NavbarProps) {
                 </div>
                 {navItems[hoveredIndex].articles.map((article, aIdx) => (
                   <a key={aIdx} href={article.href} className="group flex items-start gap-4 p-3 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
-                    <div className="w-16 h-16 shrink-0 rounded-lg bg-surface-container-high overflow-hidden relative border border-outline-variant/20">
-                       <img src={`https://picsum.photos/seed/${aIdx + hoveredIndex * 10}/100/100`} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                    <div className="w-12 h-12 shrink-0 rounded-lg bg-secondary-container text-secondary flex items-center justify-center border border-outline-variant/20">
+                      <span className="material-symbols-outlined text-[24px]">tv</span>
                     </div>
                     <div className="flex flex-col flex-1">
                       <span className="text-sm font-semibold text-on-surface group-hover:text-secondary transition-colors line-clamp-2 leading-tight">{article.title}</span>

@@ -59,7 +59,6 @@ const articleSchema = {
 <Layout title={post.title} description={post.description} image={post.image} lang={lang} breadcrumbs={breadcrumbs} type="article">
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <BlogPost 
-    client:load 
     lang={lang} 
     title={post.title} 
     date={post.date} 

@@ -9,62 +9,29 @@ import FAQ from '../../components/FAQ.tsx';
 import CTABanner from '../../components/CTABanner.tsx';
 import SEOArticle from '../../components/SEOArticle.tsx';
 import { ui } from '../../i18n/ui';
-import { SITE_URL } from '../../i18n/hreflang';
+import { getWebsiteGraphSchema } from '../../i18n/schemas';
 
 const lang = 'es';
 const t = (key: keyof typeof ui['es']) => ui[lang][key];
 
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/es/#website`,
-      "url": `${SITE_URL}/es/`,
-      "name": "TV Remote Control Universal",
-      "description": t('seo.description'),
-      "inLanguage": "es"
-    },
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      "name": "TV Remote Control Universal",
-      "url": `${SITE_URL}/`,
-      "logo": `${SITE_URL}/favicon.svg`
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${SITE_URL}/es/#application`,
-      "name": "TV Remote Control Universal",
-      "url": `${SITE_URL}/es/`,
-      "downloadUrl": "https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote",
-      "operatingSystem": "Android, iOS",
-      "applicationCategory": "UtilitiesApplication",
-      "inLanguage": "es",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "1250"
-      },
-      "description": t('seo.description')
-    }
-  ]
-};
+const websiteSchema = getWebsiteGraphSchema(lang);
 ---
 
 <Layout title={t('seo.title')} description={t('seo.description')} lang={lang}>
-  <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+  <link 
+    slot="head"
+    rel="preload" 
+    as="image" 
+    href="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7A4HB81gZqdlqoTzX1oV2CJlFZahZnAG6zfC-5lt8WtcP3NrvDUAror6o6lMn6ryq73BpoPSDbkosBx3P0yH_p8nemvIx0H9UmKDsMTqj7Xp3yhohZMK5gFKgJ7blWVqLX1kxEXoUlCSk9PMfnuU3vx9eAyecPod_-UL9H8GxtUUxA4mmJ0QqPNxJEFKhtuK8lpUeMtlfWSfv7D8jWRiGBA33kii5NPibpdbiLvAmt2pTfOFWbVg" 
+    fetchpriority="high" 
+  />
   <Hero lang={lang} />
-  <Brands client:visible lang={lang} />
-  <Features client:visible lang={lang} />
+  <Brands client:idle lang={lang} />
+  <Features lang={lang} />
   <Steps lang={lang} />
   <Reviews lang={lang} />
   <FAQ lang={lang} />
   <CTABanner lang={lang} />
-  <SEOArticle client:visible lang={lang} />
+  <SEOArticle lang={lang} />
 </Layout>
