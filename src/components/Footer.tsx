@@ -21,10 +21,20 @@ export default function Footer({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             {t('app.promo.btn')}
           </a>
           <div className="flex gap-4">
-            <a className="w-10 h-10 rounded-full bg-surface-variant/10 flex items-center justify-center hover:bg-secondary-fixed transition-colors hover:text-on-secondary-fixed" href={lang === 'es' ? '/es/compartir/' : '/share/'}>
+            <a 
+              className="w-10 h-10 rounded-full bg-surface-variant/10 flex items-center justify-center hover:bg-secondary-fixed transition-colors hover:text-on-secondary-fixed" 
+              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://tvremotecontrol.vercel.app' + (lang === 'es' ? '/es/' : '/'))}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={lang === 'es' ? 'Compartir en X (Twitter)' : 'Share on X (Twitter)'}
+            >
               <span className="material-symbols-outlined">share</span>
             </a>
-            <a className="w-10 h-10 rounded-full bg-surface-variant/10 flex items-center justify-center hover:bg-secondary-fixed transition-colors hover:text-on-secondary-fixed" href={lang === 'es' ? '/es/soporte/' : '/support/'}>
+            <a 
+              className="w-10 h-10 rounded-full bg-surface-variant/10 flex items-center justify-center hover:bg-secondary-fixed transition-colors hover:text-on-secondary-fixed" 
+              href={lang === 'es' ? '/es/soporte/' : '/support/'}
+              aria-label={lang === 'es' ? 'Contacto de soporte técnico' : 'Technical support contact'}
+            >
               <span className="material-symbols-outlined">mail</span>
             </a>
           </div>

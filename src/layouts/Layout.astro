@@ -14,6 +14,7 @@ interface Props {
   lang?: 'es' | 'en';
   breadcrumbs?: BreadcrumbItem[];
   type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
 const { 
@@ -22,7 +23,8 @@ const {
   image = "https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
   lang = "es",
   breadcrumbs = [],
-  type = "website"
+  type = "website",
+  noindex = false
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -52,7 +54,11 @@ const breadcrumbListSchema = breadcrumbs.length > 0 ? {
     <meta name="generator" content={Astro.generator} />
     
     <!-- SEO Crawling & Language Directives -->
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    )}
     <link rel="canonical" href={altUrls.canonical} />
     <link rel="alternate" hreflang="es" href={altUrls.es} />
     <link rel="alternate" hreflang="en" href={altUrls.en} />
@@ -126,16 +132,6 @@ const breadcrumbListSchema = breadcrumbs.length > 0 ? {
           window.addEventListener(event, loadGtag, { once: true, passive: true });
         });
       });
-    </script>
-    <!-- Prevent unwanted hash on load -->
-    <script is:inline>
-      if (window.location.hash) {
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState('', document.title, window.location.pathname + window.location.search);
-        } else {
-          window.location.hash = '';
-        }
-      }
     </script>
     <slot name="head" />
   </head>

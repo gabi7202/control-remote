@@ -30,6 +30,7 @@ export default function BlogIndex({ lang = 'es' }: { lang?: 'es' | 'en' }) {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   width="400"
                   height="225"
+                  loading="lazy"
                 />
               </div>
               <div className="p-8 flex flex-col flex-grow">

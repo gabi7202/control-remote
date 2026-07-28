@@ -91,17 +91,17 @@ export function getLanguageLinks(currentPath: string) {
       esPath = slug ? `/es/blog/${esSlug}/` : '/es/blog/';
     }
   } else if (path.includes('/cookies')) {
-    esPath = '/es/cookies';
-    enPath = '/cookies';
+    esPath = '/es/cookies/';
+    enPath = '/cookies/';
   } else if (path.includes('/privacy') || path.includes('/privacidad')) {
-    esPath = '/es/privacidad';
-    enPath = '/privacy';
+    esPath = '/es/privacidad/';
+    enPath = '/privacy/';
   } else if (path.includes('/terms') || path.includes('/terminos')) {
-    esPath = '/es/terminos';
-    enPath = '/terms';
+    esPath = '/es/terminos/';
+    enPath = '/terms/';
   } else if (path.includes('/support') || path.includes('/soporte')) {
-    esPath = '/es/soporte';
-    enPath = '/support';
+    esPath = '/es/soporte/';
+    enPath = '/support/';
   }
 
   return { es: esPath, en: enPath };

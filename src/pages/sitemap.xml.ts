@@ -4,14 +4,8 @@ import { SITE_URL, getAltUrls } from '../i18n/hreflang';
 export async function GET() {
   const pages = [
     '/',
-    '/privacy/',
-    '/terms/',
-    '/cookies/',
     '/support/',
     '/es/',
-    '/es/privacidad/',
-    '/es/terminos/',
-    '/es/cookies/',
     '/es/soporte/',
     '/blog/',
     '/es/blog/',
