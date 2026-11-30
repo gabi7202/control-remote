@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="#ffffff" font-family="Inter, Arial, sans-serif">
+    <text x="80" y="260" font-size="72" font-weight="800">TV Remote Control</text>
+    <text x="80" y="340" font-size="72" font-weight="800">Universal</text>
+    <text x="80" y="420" font-size="32" font-weight="500" opacity="0.9">Guías, códigos y la mejor app para tu TV</text>
+  </g>
+  <g transform="translate(900,200)" fill="#ffffff" opacity="0.15">
+    <rect x="0" y="0" width="220" height="360" rx="24"/>
+  </g>
+</svg>

@@ -35,7 +35,12 @@ const articleSchema = {
   },
   "headline": post.title,
   "description": post.description,
-  "image": post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image.startsWith('/') ? post.image : '/' + post.image}`,
+  "image": {
+    "@type": "ImageObject",
+    "url": post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image.startsWith('/') ? post.image : '/' + post.image}`,
+    "width": 1200,
+    "height": 630
+  },
   "author": {
     "@type": "Organization",
     "name": "TV Remote Control Universal",
@@ -51,12 +56,12 @@ const articleSchema = {
     }
   },
   "inLanguage": lang,
-  "datePublished": "2026-07-01",
-  "dateModified": "2026-07-23"
+  "datePublished": post.isoDate,
+  "dateModified": post.isoDate
 };
 ---
 
-<Layout title={post.title} description={post.description} image={post.image} lang={lang} breadcrumbs={breadcrumbs} type="article">
+<Layout title={post.title} description={post.description} image={post.image} imageAlt={post.title} lang={lang} breadcrumbs={breadcrumbs} type="article" publishedTime={post.isoDate} modifiedTime={post.isoDate}>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <BlogPost 
     lang={lang} 

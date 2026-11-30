@@ -11,6 +11,8 @@ export const slugMapEsToEn: Record<string, string> = {
   'que-es-google-tv-remote-app': 'what-is-google-tv-remote-app',
   'chromecast-remote-control-app': 'chromecast-remote-control-app',
   'control-remoto-por-voz': 'voice-remote-control',
+  'mejor-app-control-remoto-sin-anuncios': 'best-tv-remote-app-without-ads',
+  'control-remoto-fisico-vs-app-movil': 'physical-remote-vs-mobile-app',
 };
 
 export const slugMapEnToEs: Record<string, string> = Object.fromEntries(

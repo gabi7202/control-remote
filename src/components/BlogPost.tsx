@@ -33,8 +33,12 @@ export default function BlogPost({
               src={image} 
               alt={title} 
               className="w-full h-full object-cover"
-              width="800"
-              height="343"
+              width="1200"
+              height="514"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              sizes="(max-width: 768px) 100vw, 768px"
             />
           </div>
         </header>

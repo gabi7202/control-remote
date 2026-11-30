@@ -95,12 +95,10 @@ const lang = 'en';
           successMessage.innerText = 'Message sent successfully! We will get back to you soon.';
           form.reset();
         } else {
-          console.log(response);
           alert(json.message || 'Error sending. Check your Web3Forms Access Key.');
         }
       })
       .catch(error => {
-        console.log(error);
         alert('Error sending. Check your Web3Forms Access Key.');
       })
       .finally(() => {

@@ -65,6 +65,8 @@ const slugMapEsToEn: Record<string, string> = {
   'control-universal-para-tv-smart': 'universal-remote-for-smart-tvs',
   'que-es-google-tv-remote-app': 'what-is-google-tv-remote-app',
   'control-remoto-por-voz': 'voice-remote-control',
+  'mejor-app-control-remoto-sin-anuncios': 'best-tv-remote-app-without-ads',
+  'control-remoto-fisico-vs-app-movil': 'physical-remote-vs-mobile-app',
 };
 
 const slugMapEnToEs = Object.fromEntries(
@@ -193,7 +195,7 @@ export default function Navbar({ lang = 'es', currentPath = '' }: NavbarProps) {
               <a href={altLinks.en} className={`text-xs font-bold px-2 py-1 rounded ${lang === 'en' ? 'bg-secondary text-on-secondary' : 'text-on-surface-variant hover:bg-surface-container-low'}`}>EN</a>
             </div>
             
-            <button className="hidden sm:block material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all">search</button>
+            <button aria-label={lang === 'es' ? 'Buscar' : 'Search'} className="hidden sm:block material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all">search</button>
             
             <a 
               href="https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote"
@@ -208,6 +210,9 @@ export default function Navbar({ lang = 'es', currentPath = '' }: NavbarProps) {
 
             {/* Mobile Menu Toggle */}
             <button 
+              aria-label={isMenuOpen ? (lang === 'es' ? 'Cerrar menú' : 'Close menu') : (lang === 'es' ? 'Abrir menú' : 'Open menu')}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
               className="lg:hidden material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
@@ -219,7 +224,7 @@ export default function Navbar({ lang = 'es', currentPath = '' }: NavbarProps) {
 
       {/* Mobile/Tablet Dropdown Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden absolute top-20 left-0 w-full bg-surface-container-lowest/95 backdrop-blur-xl border-b border-outline-variant/20 shadow-lg flex flex-col p-4 animate-in slide-in-from-top-2 fade-in duration-200 h-[calc(100vh-80px)] overflow-y-auto">
+        <div id="mobile-menu" className="lg:hidden absolute top-20 left-0 w-full bg-surface-container-lowest/95 backdrop-blur-xl border-b border-outline-variant/20 shadow-lg flex flex-col p-4 animate-in slide-in-from-top-2 fade-in duration-200 h-[calc(100vh-80px)] overflow-y-auto">
           <div className="flex flex-col gap-6 font-medium text-sm mb-4">
             {navItems.map((item, idx) => (
               <div key={idx} className="flex flex-col gap-2">

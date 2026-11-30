@@ -31,6 +31,7 @@ export default function BlogIndex({ lang = 'es' }: { lang?: 'es' | 'en' }) {
                   width="400"
                   height="225"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="p-8 flex flex-col flex-grow">

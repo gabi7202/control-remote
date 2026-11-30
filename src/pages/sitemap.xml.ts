@@ -2,29 +2,36 @@ import { posts } from '../data/blog-posts';
 import { SITE_URL, getAltUrls } from '../i18n/hreflang';
 
 export async function GET() {
-  const pages = [
-    '/',
-    '/support/',
-    '/es/',
-    '/es/soporte/',
-    '/blog/',
-    '/es/blog/',
-    ...posts.en.map((post) => `/blog/${post.slug}/`),
-    ...posts.es.map((post) => `/es/blog/${post.slug}/`)
-  ];
-
   const today = new Date().toISOString().split('T')[0];
 
-  const urlEntries = pages.map(page => {
-    const altUrls = getAltUrls(page, SITE_URL);
-    const isHome = page === '/' || page === '/es/';
-    const isBlog = page.includes('/blog/');
-    const priority = isHome ? '1.0' : (isBlog ? '0.9' : '0.8');
+  const staticPages: { path: string; lastmod: string; priority: string; changefreq: string }[] = [
+    { path: '/', lastmod: today, priority: '1.0', changefreq: 'weekly' },
+    { path: '/es/', lastmod: today, priority: '1.0', changefreq: 'weekly' },
+    { path: '/blog/', lastmod: today, priority: '0.9', changefreq: 'daily' },
+    { path: '/es/blog/', lastmod: today, priority: '0.9', changefreq: 'daily' },
+    { path: '/support/', lastmod: today, priority: '0.7', changefreq: 'monthly' },
+    { path: '/es/soporte/', lastmod: today, priority: '0.7', changefreq: 'monthly' },
+    { path: '/privacy/', lastmod: today, priority: '0.3', changefreq: 'yearly' },
+    { path: '/es/privacidad/', lastmod: today, priority: '0.3', changefreq: 'yearly' },
+    { path: '/terms/', lastmod: today, priority: '0.3', changefreq: 'yearly' },
+    { path: '/es/terminos/', lastmod: today, priority: '0.3', changefreq: 'yearly' },
+    { path: '/cookies/', lastmod: today, priority: '0.3', changefreq: 'yearly' },
+    { path: '/es/cookies/', lastmod: today, priority: '0.3', changefreq: 'yearly' },
+  ];
 
+  const blogPages = [
+    ...posts.en.map((post) => ({ path: `/blog/${post.slug}/`, lastmod: post.isoDate, priority: '0.8', changefreq: 'monthly' })),
+    ...posts.es.map((post) => ({ path: `/es/blog/${post.slug}/`, lastmod: post.isoDate, priority: '0.8', changefreq: 'monthly' })),
+  ];
+
+  const allPages = [...staticPages, ...blogPages];
+
+  const urlEntries = allPages.map(({ path, lastmod, priority, changefreq }) => {
+    const altUrls = getAltUrls(path, SITE_URL);
     return `  <url>
     <loc>${altUrls.canonical}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
     <xhtml:link rel="alternate" hreflang="es" href="${altUrls.es}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${altUrls.en}"/>
