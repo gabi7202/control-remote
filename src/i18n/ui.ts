@@ -89,8 +89,8 @@ export const ui = {
 
     'app.name': 'TV Remote Control Universal',
     'app.promo.badge': 'Recomendado',
-    'app.promo.desc': 'Convierte tu teléfono en el control remoto definitivo. ¡Descarga gratis en Google Play!',
-    'app.promo.btn': 'Descargar App',
+    'app.promo.desc': 'Convierte tu teléfono en el control remoto definitivo. Solicita el enlace de descarga y recíbelo en tu Gmail.',
+    'app.promo.btn': 'Obtener enlace',
     
     'breadcrumbs.home': 'Inicio',
 
@@ -204,8 +204,8 @@ export const ui = {
 
     'app.name': 'TV Remote Control Universal',
     'app.promo.badge': 'Recommended',
-    'app.promo.desc': 'Turn your phone into the ultimate remote control. Download for free on Google Play!',
-    'app.promo.btn': 'Download App',
+    'app.promo.desc': 'Turn your phone into the ultimate remote control. Request the download link and receive it by email.',
+    'app.promo.btn': 'Get download link',
     
     'breadcrumbs.home': 'Home',
 

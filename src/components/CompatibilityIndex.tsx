@@ -23,7 +23,7 @@ export default function CompatibilityIndex({ lang = "es" }: { lang?: SiteLanguag
       <div className="mt-14 rounded-3xl bg-slate-50 p-8 md:p-10">
         <h2 className="text-2xl font-bold text-slate-950">{isEs ? "Una sola aplicación para varias marcas" : "One app for multiple TV brands"}</h2>
         <p className="mt-4 max-w-4xl leading-8 text-slate-600">{isEs ? "TV Remote Control Universal reúne opciones de control para equipos compatibles Samsung, LG, Roku y Android TV. Selecciona tu plataforma en la aplicación y sigue el proceso que corresponda a tu modelo." : "TV Remote Control Universal brings remote-control options for compatible Samsung, LG, Roku and Android TV devices into one app. Select your platform in the app and follow the process for your model."}</p>
-        <a href="https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-600">{isEs ? "Descargar aplicación" : "Download the app"}</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSewIIk66zRKEY3WBgW1N1QruH_SgwSzThjWfvwOXGCLujj6Tg/viewform" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-600">{isEs ? "Obtener enlace de descarga" : "Get download link"}</a>
       </div>
     </div>
   </section>;

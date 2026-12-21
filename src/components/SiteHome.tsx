@@ -1,6 +1,6 @@
 import { brandSlugs, getBrandContent, type SiteLanguage } from "../data/brand-pages";
 
-const appUrl = "https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote";
+const requestLinkUrl = "https://docs.google.com/forms/d/e/1FAIpQLSewIIk66zRKEY3WBgW1N1QruH_SgwSzThjWfvwOXGCLujj6Tg/viewform";
 const guides = {
   es: [
     { title: "Control remoto Samsung: guía y soluciones", href: "/es/blog/tv-remote-control-samsung/" },
@@ -33,11 +33,11 @@ export default function SiteHome({ lang = "es" }: { lang?: SiteLanguage }) {
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
               {isEs
-                ? "Controla televisores y dispositivos compatibles Samsung, LG, Roku y Android TV desde una sola aplicación. Encuentra tu marca y sigue la configuración guiada."
-                : "Control compatible Samsung, LG, Roku and Android TV sets and devices from one app. Choose your brand and follow the guided setup."}
+                ? "Controla televisores y dispositivos compatibles Samsung, LG, Roku y Android TV desde una sola aplicación. Encuentra tu marca y solicita el enlace para recibirlo en tu Gmail."
+                : "Control compatible Samsung, LG, Roku and Android TV sets and devices from one app. Choose your brand and request the download link by email."}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a href={appUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-7 py-4 font-bold text-white shadow-lg transition hover:bg-blue-500">{isEs ? "Descargar aplicación" : "Download the app"}</a>
+              <a href={requestLinkUrl} target="_blank" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-7 py-4 font-bold text-white shadow-lg transition hover:bg-blue-500">{isEs ? "Obtener enlace" : "Get download link"}</a>
               <a href={isEs ? "/es/compatibilidad/" : "/compatibility/"} className="inline-flex items-center justify-center rounded-xl border border-white/30 px-7 py-4 font-bold text-white transition hover:bg-white/10">{isEs ? "Ver compatibilidad" : "Explore compatibility"}</a>
             </div>
             <p className="mt-5 text-sm text-slate-400">{isEs ? "Consulta los requisitos de tu modelo antes de conectarlo." : "Check your model requirements before connecting."}</p>
@@ -89,10 +89,10 @@ export default function SiteHome({ lang = "es" }: { lang?: SiteLanguage }) {
             <h2 className="mt-3 text-3xl font-extrabold text-slate-900">{isEs ? "Configura tu control desde el teléfono" : "Set up your remote from your phone"}</h2>
             <p className="mt-4 leading-8 text-slate-600">
               {isEs
-                ? "Descarga la aplicación, selecciona la marca de tu televisor y sigue las instrucciones que aparecen en pantalla. Los pasos y las funciones disponibles pueden depender del modelo."
-                : "Download the app, select your TV brand and follow the on-screen instructions. Steps and available features may depend on your model."}
+                ? "Solicita el enlace de descarga, instala la aplicación, selecciona la marca de tu televisor y sigue las instrucciones que aparecen en pantalla. Los pasos y las funciones disponibles pueden depender del modelo."
+                : "Request the download link, install the app, select your TV brand and follow the on-screen instructions. Steps and available features may depend on your model."}
             </p>
-            <a href={appUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-600">{isEs ? "Obtener la aplicación" : "Get the app"}</a>
+            <a href={requestLinkUrl} target="_blank" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-600">{isEs ? "Solicitar enlace" : "Request download link"}</a>
           </div>
           <div className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-200">
             <h3 className="text-xl font-bold text-slate-900">{isEs ? "¿Necesitas resolver un problema?" : "Need help solving an issue?"}</h3>
@@ -131,7 +131,7 @@ export default function SiteHome({ lang = "es" }: { lang?: SiteLanguage }) {
             <h2 className="text-3xl font-extrabold">{isEs ? "Tu teléfono puede ser tu próximo control remoto" : "Your phone can be your next TV remote"}</h2>
             <p className="mt-3 max-w-2xl leading-7 text-blue-100">{isEs ? "Descubre si tu televisor es compatible y sigue la configuración desde la aplicación." : "Check whether your TV is supported and follow the setup in the app."}</p>
           </div>
-          <a href={appUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-xl bg-white px-7 py-4 font-bold text-blue-950 hover:bg-blue-100">{isEs ? "Descargar en Google Play" : "Download on Google Play"}</a>
+          <a href={requestLinkUrl} target="_blank" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-xl bg-white px-7 py-4 font-bold text-blue-950 hover:bg-blue-100">{isEs ? "Obtener enlace de descarga" : "Get download link"}</a>
         </div>
       </section>
     </div>

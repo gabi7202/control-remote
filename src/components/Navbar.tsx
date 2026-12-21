@@ -73,10 +73,10 @@ export default function Navbar({ lang = "es", currentPath = "" }: NavbarProps) {
             <a href={altLinks.es} className={"text-xs font-bold px-2 py-1 rounded " + (lang === "es" ? "bg-secondary text-on-secondary" : "text-on-surface-variant hover:bg-surface-container-low")}>ES</a>
             <a href={altLinks.en} className={"text-xs font-bold px-2 py-1 rounded " + (lang === "en" ? "bg-secondary text-on-secondary" : "text-on-surface-variant hover:bg-surface-container-low")}>EN</a>
           </div>
-          <a href="https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote" target="_blank" rel="noopener noreferrer" className="bg-secondary text-on-secondary px-4 md:px-6 py-2 md:py-2.5 rounded-lg font-label-md text-sm md:text-label-md font-bold active:scale-95 transition-transform hover:shadow-lg flex items-center gap-2">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSewIIk66zRKEY3WBgW1N1QruH_SgwSzThjWfvwOXGCLujj6Tg/viewform" target="_blank" rel="noopener noreferrer" className="bg-secondary text-on-secondary px-4 md:px-6 py-2 md:py-2.5 rounded-lg font-label-md text-sm md:text-label-md font-bold active:scale-95 transition-transform hover:shadow-lg flex items-center gap-2">
             <span className="material-symbols-outlined text-[18px]">android</span>
             <span className="hidden md:inline">{t("app.promo.btn")}</span>
-            <span className="md:hidden">App</span>
+            <span className="md:hidden">{lang === "es" ? "Enlace" : "Link"}</span>
           </a>
           <button aria-label={isMenuOpen ? (lang === "es" ? "Cerrar menú" : "Close menu") : (lang === "es" ? "Abrir menú" : "Open menu")} aria-expanded={isMenuOpen} aria-controls="mobile-menu" className="lg:hidden material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all" onClick={() => setIsMenuOpen(!isMenuOpen)}>{isMenuOpen ? "close" : "menu"}</button>
         </div>

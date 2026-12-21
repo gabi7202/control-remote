@@ -1,6 +1,6 @@
 import { brandSlugs, getBrandContent, type BrandSlug, type SiteLanguage } from "../data/brand-pages";
 
-const appUrl = "https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote";
+const requestLinkUrl = "https://docs.google.com/forms/d/e/1FAIpQLSewIIk66zRKEY3WBgW1N1QruH_SgwSzThjWfvwOXGCLujj6Tg/viewform";
 
 export default function BrandLanding({ brand, lang = "es" }: { brand: BrandSlug; lang?: SiteLanguage }) {
   const isEs = lang === "es";
@@ -15,7 +15,7 @@ export default function BrandLanding({ brand, lang = "es" }: { brand: BrandSlug;
         <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">{page.h1}</h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{page.lead}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={appUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-500">{isEs ? "Descargar aplicación" : "Download the app"}</a>
+          <a href={requestLinkUrl} target="_blank" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer" className="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-500">{isEs ? "Obtener enlace" : "Get download link"}</a>
           <a href={compatibilityBase} className="rounded-xl border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10">{isEs ? "Ver todas las marcas" : "View all brands"}</a>
         </div>
       </header>
@@ -29,8 +29,8 @@ export default function BrandLanding({ brand, lang = "es" }: { brand: BrandSlug;
         </section>)}
         <section className="mt-12 rounded-2xl bg-blue-50 p-7">
           <h2 className="text-2xl font-bold text-slate-950">{isEs ? "Prueba TV Remote Control Universal" : "Try TV Remote Control Universal"}</h2>
-          <p className="mt-3 leading-7 text-slate-700">{isEs ? "La aplicación también reúne opciones de control para otras marcas y plataformas compatibles. Consulta la página de compatibilidad para elegir tu equipo." : "The app also brings together remote options for other supported brands and platforms. Visit the compatibility page to choose your device."}</p>
-          <a href={appUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-600">{isEs ? "Ver aplicación en Google Play" : "View the app on Google Play"}</a>
+          <p className="mt-3 leading-7 text-slate-700">{isEs ? "La aplicación también reúne opciones de control para otras marcas y plataformas compatibles. Solicita el enlace de descarga y lo recibirás en tu Gmail después de enviar el formulario." : "The app also brings together remote options for other supported brands and platforms. Request the download link and receive it by email after submitting the form."}</p>
+          <a href={requestLinkUrl} target="_blank" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-600">{isEs ? "Solicitar enlace de descarga" : "Request download link"}</a>
         </section>
         <section className="mt-12">
           <h2 className="text-2xl font-extrabold text-slate-950">{page.faqHeading}</h2>

@@ -13,7 +13,7 @@ export default function Footer({ lang = "es" }: { lang?: "es" | "en" }) {
         <p className="font-label-md text-label-md text-surface-variant opacity-80 mb-6">
           {isEs ? "Una aplicación para controlar televisores y dispositivos compatibles Samsung, LG, Roku y Android TV." : "One app to control compatible Samsung, LG, Roku and Android TV sets and devices."}
         </p>
-        <a href="https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-secondary/20 text-secondary-fixed px-4 py-2 rounded-lg font-bold hover:bg-secondary/30 transition-colors text-sm">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSewIIk66zRKEY3WBgW1N1QruH_SgwSzThjWfvwOXGCLujj6Tg/viewform" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-secondary/20 text-secondary-fixed px-4 py-2 rounded-lg font-bold hover:bg-secondary/30 transition-colors text-sm">
           <span className="material-symbols-outlined text-[18px]">android</span>{t("app.promo.btn")}
         </a>
       </div>
