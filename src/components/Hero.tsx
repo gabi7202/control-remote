@@ -18,7 +18,7 @@ export default function Hero({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
             <a 
-              href="https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSewIIk66zRKEY3WBgW1N1QruH_SgwSzThjWfvwOXGCLujj6Tg/viewform" target="_blank" rel="noopener noreferrer"
               target="_blank"
               rel="noopener noreferrer" 
               className="bg-secondary text-on-secondary px-8 py-4 rounded-xl font-headline-md text-headline-md font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 flex items-center justify-center gap-2"

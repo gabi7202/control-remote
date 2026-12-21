@@ -42,7 +42,7 @@ export default function Steps({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             </p>
           </div>
           <a 
-            href="https://play.google.com/store/apps/details?id=com.testitlo.universaltvremote"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSewIIk66zRKEY3WBgW1N1QruH_SgwSzThjWfvwOXGCLujj6Tg/viewform"
             target="_blank"
             rel="noopener noreferrer" 
             className="bg-secondary text-on-secondary px-6 py-3 rounded-xl font-label-md text-label-md font-bold shadow hover:shadow-md transition-all hover:-translate-y-0.5 whitespace-nowrap flex items-center gap-2"

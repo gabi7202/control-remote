@@ -14,13 +14,13 @@ export const ui = {
     'nav.blog': 'Blog',
     'nav.findRemote': 'Buscar control',
     
-    'hero.badge': 'Soluciones Profesionales de Conectividad',
-    'hero.title': 'TV Remote Control Universal', 
-    'hero.subtitle': 'Encuentra tu control remoto perfecto. Guías de configuración, códigos universales y los mejores productos en un solo lugar. La solución definitiva para recuperar el control total de tu entretenimiento.',
+    'hero.badge': 'Una aplicación para varias marcas de TV',
+    'hero.title': 'Control remoto universal para TV desde tu celular', 
+    'hero.subtitle': 'Controla televisores y dispositivos compatibles Samsung, LG, Roku y Android TV desde una sola aplicación. Encuentra tu marca y sigue la configuración guiada.',
     'hero.btnPrimary': 'Buscar control remoto',
     'hero.btnSecondary': 'Ver Guías',
     
-    'brands.title': 'Compatibilidad Garantizada con las Mejores Marcas',
+    'brands.title': 'Encuentra tu marca: Samsung, LG, Roku y Android TV',
     
     'steps.title': 'Configura tu Control en 3 Pasos',
     'steps.subtitle': 'Sin complicaciones técnicas, diseñado para ser rápido y eficiente.',
@@ -31,7 +31,7 @@ export const ui = {
     'steps.step3.title': 'Configura y disfruta',
     'steps.step3.desc': 'Sigue la secuencia de botones indicada en nuestras guías y vuelve a disfrutar de tu TV.',
     'steps.cta.title': '¿Quieres saltarte estos pasos?',
-    'steps.cta.desc': 'Descarga la app recomendada en Google Play. Se configura automáticamente con tu TV a través de la red WiFi en segundos, sin necesidad de buscar códigos.',
+    'steps.cta.desc': 'Solicita el enlace de descarga. Cuando lo recibas, instala la aplicación y conéctate a tu TV por WiFi.' ,
     
     'products.title': 'Los Mejores Controles Universales',
     'products.subtitle': 'Selección de expertos basada en compatibilidad y durabilidad.',
@@ -89,8 +89,8 @@ export const ui = {
 
     'app.name': 'TV Remote Control Universal',
     'app.promo.badge': 'Recomendado',
-    'app.promo.desc': 'Convierte tu teléfono en el control remoto definitivo. ¡Descarga gratis en Google Play!',
-    'app.promo.btn': 'Descargar App',
+    'app.promo.desc': 'Convierte tu teléfono en el control remoto definitivo. Solicita el enlace de descarga y recíbelo en tu Gmail.',
+    'app.promo.btn': 'Obtener enlace',
     
     'breadcrumbs.home': 'Inicio',
 
@@ -116,11 +116,11 @@ export const ui = {
     'cookie.accept': 'Aceptar',
     'cookie.privacy': 'Política de Privacidad',
     
-    'blog.title': 'Blog - TV Remote Control Universal',
-    'blog.description': 'Noticias, guías y consejos sobre controles remotos universales.',
+    'blog.title': 'Guías y tutoriales de control remoto para TV',
+    'blog.description': 'Consejos, guías de conexión y soluciones para controlar televisores Samsung, LG, Roku y Android TV desde el celular.',
     'blog.readMore': 'Leer más',
-    'seo.title': 'TV Remote Control Universal | El Mejor Control para tu TV',
-    'seo.description': 'Descarga TV Remote Control Universal, la aplicación definitiva para controlar tu Smart TV. Encuentra guías de configuración, códigos universales y soluciones profesionales.',
+    'seo.title': 'Control remoto universal para TV desde el celular | Samsung, LG y Roku',
+    'seo.description': 'Controla televisores compatibles Samsung, LG, Roku y Android TV desde tu celular con una sola aplicación. Encuentra tu marca, consulta la guía y descarga TV Remote Control Universal.',
   },
   en: {
     'nav.compatibility': 'Compatibility',
@@ -129,13 +129,13 @@ export const ui = {
     'nav.faq': 'FAQ',
     'nav.findRemote': 'Find your remote',
     
-    'hero.badge': 'Professional Connectivity Solutions',
-    'hero.title': 'TV Remote Control Universal', 
-    'hero.subtitle': 'Find the perfect remote. Setup guides, universal codes, and the best products all in one place. The ultimate solution to regain full control of your entertainment.',
+    'hero.badge': 'One app for multiple TV brands',
+    'hero.title': 'Universal TV remote app for your phone', 
+    'hero.subtitle': 'Control compatible Samsung, LG, Roku and Android TV sets and devices from one app. Choose your brand and follow the guided setup.',
     'hero.btnPrimary': 'Find your remote',
     'hero.btnSecondary': 'View Guides',
     
-    'brands.title': 'Guaranteed Compatibility with Top Brands',
+    'brands.title': 'Find your brand: Samsung, LG, Roku and Android TV',
     
     'steps.title': 'Set Up Your Remote in 3 Steps',
     'steps.subtitle': 'No technical complications, designed to be fast and efficient.',
@@ -146,7 +146,7 @@ export const ui = {
     'steps.step3.title': 'Configure and enjoy',
     'steps.step3.desc': 'Follow the button sequence indicated in our guides and enjoy your TV again.',
     'steps.cta.title': 'Want to skip these steps?',
-    'steps.cta.desc': 'Download our recommended app on Google Play. It automatically pairs with your TV over WiFi in seconds, no need to search for codes.',
+    'steps.cta.desc': 'Request the download link. Once you receive it, install the app and connect to your TV over WiFi.' ,
     
     'products.title': 'The Best Universal Remotes',
     'products.subtitle': 'Expert selection based on compatibility and durability.',
@@ -204,8 +204,8 @@ export const ui = {
 
     'app.name': 'TV Remote Control Universal',
     'app.promo.badge': 'Recommended',
-    'app.promo.desc': 'Turn your phone into the ultimate remote control. Download for free on Google Play!',
-    'app.promo.btn': 'Download App',
+    'app.promo.desc': 'Turn your phone into the ultimate remote control. Request the download link and receive it by email.',
+    'app.promo.btn': 'Get download link',
     
     'breadcrumbs.home': 'Home',
 
@@ -231,10 +231,10 @@ export const ui = {
     'cookie.accept': 'Accept',
     'cookie.privacy': 'Privacy Policy',
     
-    'blog.title': 'Blog - TV Remote Control Universal',
-    'blog.description': 'News, guides and tips about universal remote controls.',
+    'blog.title': 'TV remote guides and tutorials',
+    'blog.description': 'Setup advice, connection guides and troubleshooting for controlling Samsung, LG, Roku and Android TV from your phone.',
     'blog.readMore': 'Read more',
-    'seo.title': 'TV Remote Control Universal | The Best TV Remote',
-    'seo.description': 'Download TV Remote Control Universal, the ultimate app to control your Smart TV. Find setup guides, universal codes, and professional connectivity solutions.',
+    'seo.title': 'Universal TV Remote App | Samsung, LG, Roku & Android TV',
+    'seo.description': 'Control compatible Samsung, LG, Roku and Android TV devices from your phone with one app. Choose your brand, explore the setup guide and download TV Remote Control Universal.',
   }
 } as const;

@@ -1,0 +1,18 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CompatibilityIndex from "../../components/CompatibilityIndex";
+
+const lang = "en";
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Compatibility", url: "/compatibility/" }
+];
+---
+<Layout
+  title="TV Remote Compatibility | Samsung, LG, Roku & Android TV"
+  description="Find TV Remote Control Universal compatibility information for Samsung, LG, Roku and Android TV. Choose your platform and follow the setup guide."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <CompatibilityIndex lang={lang} />
+</Layout>
