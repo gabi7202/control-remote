@@ -31,7 +31,7 @@ export const ui = {
     'steps.step3.title': 'Configura y disfruta',
     'steps.step3.desc': 'Sigue la secuencia de botones indicada en nuestras guías y vuelve a disfrutar de tu TV.',
     'steps.cta.title': '¿Quieres saltarte estos pasos?',
-    'steps.cta.desc': 'Descarga la app recomendada en Google Play. Se configura automáticamente con tu TV a través de la red WiFi en segundos, sin necesidad de buscar códigos.',
+    'steps.cta.desc': 'Solicita el enlace de descarga. Cuando lo recibas, instala la aplicación y conéctate a tu TV por WiFi.' ,
     
     'products.title': 'Los Mejores Controles Universales',
     'products.subtitle': 'Selección de expertos basada en compatibilidad y durabilidad.',
@@ -146,7 +146,7 @@ export const ui = {
     'steps.step3.title': 'Configure and enjoy',
     'steps.step3.desc': 'Follow the button sequence indicated in our guides and enjoy your TV again.',
     'steps.cta.title': 'Want to skip these steps?',
-    'steps.cta.desc': 'Download our recommended app on Google Play. It automatically pairs with your TV over WiFi in seconds, no need to search for codes.',
+    'steps.cta.desc': 'Request the download link. Once you receive it, install the app and connect to your TV over WiFi.' ,
     
     'products.title': 'The Best Universal Remotes',
     'products.subtitle': 'Expert selection based on compatibility and durability.',
