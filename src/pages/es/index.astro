@@ -1,37 +1,14 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Hero from '../../components/Hero.tsx';
-import Brands from '../../components/Brands.tsx';
-import Steps from '../../components/Steps.tsx';
-import Features from '../../components/Features.tsx';
-import Reviews from '../../components/Reviews.tsx';
-import FAQ from '../../components/FAQ.tsx';
-import CTABanner from '../../components/CTABanner.tsx';
-import SEOArticle from '../../components/SEOArticle.tsx';
-import { ui } from '../../i18n/ui';
-import { getWebsiteGraphSchema } from '../../i18n/schemas';
+import Layout from "../../layouts/Layout.astro";
+import SiteHome from "../../components/SiteHome";
+import { ui } from "../../i18n/ui";
+import { getWebsiteGraphSchema } from "../../i18n/schemas";
 
-const lang = 'es';
-const t = (key: keyof typeof ui['es']) => ui[lang][key];
-
+const lang = "es";
+const t = (key: keyof typeof ui["es"]) => ui[lang][key];
 const websiteSchema = getWebsiteGraphSchema(lang);
 ---
-
-<Layout title={t('seo.title')} description={t('seo.description')} lang={lang}>
+<Layout title={t("seo.title")} description={t("seo.description")} lang={lang}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-  <link 
-    slot="head"
-    rel="preload" 
-    as="image" 
-    href="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7A4HB81gZqdlqoTzX1oV2CJlFZahZnAG6zfC-5lt8WtcP3NrvDUAror6o6lMn6ryq73BpoPSDbkosBx3P0yH_p8nemvIx0H9UmKDsMTqj7Xp3yhohZMK5gFKgJ7blWVqLX1kxEXoUlCSk9PMfnuU3vx9eAyecPod_-UL9H8GxtUUxA4mmJ0QqPNxJEFKhtuK8lpUeMtlfWSfv7D8jWRiGBA33kii5NPibpdbiLvAmt2pTfOFWbVg" 
-    fetchpriority="high" 
-  />
-  <Hero lang={lang} />
-  <Brands client:idle lang={lang} />
-  <Features lang={lang} />
-  <Steps lang={lang} />
-  <Reviews lang={lang} />
-  <FAQ lang={lang} />
-  <CTABanner lang={lang} />
-  <SEOArticle lang={lang} />
+  <SiteHome lang={lang} />
 </Layout>

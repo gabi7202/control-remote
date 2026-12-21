@@ -1,0 +1,23 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import BrandLanding from "../../../components/BrandLanding";
+import { getBrandContent, brandSlugs, type BrandSlug } from "../../../data/brand-pages";
+
+export function getStaticPaths() {
+  return brandSlugs.map((brand) => ({
+    params: { brand },
+    props: { brand }
+  }));
+}
+
+const brand = Astro.props.brand as BrandSlug;
+const page = getBrandContent(brand, "es");
+const breadcrumbs = [
+  { name: "Inicio", url: "/es/" },
+  { name: "Compatibilidad", url: "/es/compatibilidad/" },
+  { name: page.name, url: "/es/compatibilidad/" + brand + "/" }
+];
+---
+<Layout title={page.title} description={page.description} lang="es" breadcrumbs={breadcrumbs}>
+  <BrandLanding brand={brand} lang="es" />
+</Layout>

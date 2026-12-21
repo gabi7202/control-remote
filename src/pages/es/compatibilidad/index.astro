@@ -1,0 +1,18 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import CompatibilityIndex from "../../../components/CompatibilityIndex";
+
+const lang = "es";
+const breadcrumbs = [
+  { name: "Inicio", url: "/es/" },
+  { name: "Compatibilidad", url: "/es/compatibilidad/" }
+];
+---
+<Layout
+  title="Compatibilidad de control remoto para TV | Samsung, LG, Roku y Android TV"
+  description="Consulta la compatibilidad de TV Remote Control Universal con Samsung, LG, Roku y Android TV. Selecciona tu plataforma y sigue la guía de configuración."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <CompatibilityIndex lang={lang} />
+</Layout>
